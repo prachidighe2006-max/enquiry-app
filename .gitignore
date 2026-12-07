@@ -1,0 +1,6 @@
+.env
+venv/
+.venv/
+outbox/
+enquiry.db
+__pycache__/
