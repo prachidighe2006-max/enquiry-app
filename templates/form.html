@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if mode == 'edit' else 'New' }} Enquiry{% endblock %}
+{% block content %}
+<div class="card shadow-sm mx-auto" style="max-width:720px">
+  <div class="card-body p-4">
+    <h4 class="mb-4">{{ 'Edit Enquiry #' ~ eid if mode == 'edit' else 'Enquiry Form' }}</h4>
+    <form method="post" novalidate>
+      <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="name">Name *</label>
+          <input id="name" name="name" class="form-control {{ 'is-invalid' if errors.name }}" value="{{ data.name }}" required>
+          <div class="invalid-feedback">{{ errors.name }}</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="phone">Phone *</label>
+          <input id="phone" name="phone" type="tel" class="form-control {{ 'is-invalid' if errors.phone }}" value="{{ data.phone }}" placeholder="9876543210" required>
+          <div class="invalid-feedback">{{ errors.phone }}</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label" for="email">Email *</label>
+          <input id="email" name="email" type="email" class="form-control {{ 'is-invalid' if errors.email }}" value="{{ data.email }}" required>
+          <div class="invalid-feedback">{{ errors.email }}</div>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label d-block">Gender *</label>
+          {% for g in genders %}
+          <div class="form-check form-check-inline">
+            <input class="form-check-input {{ 'is-invalid' if errors.gender }}" type="radio" name="gender" id="g{{ loop.index }}" value="{{ g }}" {{ 'checked' if data.gender == g }}>
+            <label class="form-check-label" for="g{{ loop.index }}">{{ g }}</label>
+          </div>
+          {% endfor %}
+          {% if errors.gender %}<div class="text-danger small">{{ errors.gender }}</div>{% endif %}
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="location">Location *</label>
+          <input id="location" name="location" class="form-control {{ 'is-invalid' if errors.location }}" value="{{ data.location }}" placeholder="City" required>
+          <div class="invalid-feedback">{{ errors.location }}</div>
+        </div>
+        <div class="col-12">
+          <label class="form-label" for="address">Address *</label>
+          <textarea id="address" name="address" rows="3" class="form-control {{ 'is-invalid' if errors.address }}" required>{{ data.address }}</textarea>
+          <div class="invalid-feedback">{{ errors.address }}</div>
+        </div>
+      </div>
+      <div class="mt-4 d-flex gap-2">
+        <button class="btn btn-primary">{{ 'Update' if mode == 'edit' else 'Submit' }}</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
